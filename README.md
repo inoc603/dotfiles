@@ -5,7 +5,7 @@ My dotfiles
 ## Install
 
 ```
-make all
+make link
 ```
 
 ## Content
