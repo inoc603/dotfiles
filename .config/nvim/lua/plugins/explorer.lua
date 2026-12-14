@@ -1,8 +1,27 @@
 return {
     {
         'kyazdani42/nvim-tree.lua',
-        event = "VeryLazy",
+        lazy = true,
         dependencies = { 'kyazdani42/nvim-web-devicons' },
+        keys = {
+            {
+                '<C-\\>',
+                function()
+                    require("nvim-tree.api").tree.toggle()
+                    -- The highlight group is somehow reset when first the tree
+                    -- is toggled for the first time. Manually link the highlight
+                    -- groups so the color doesn't look odd.
+                    vim.cmd [[
+                        highlight! link NvimTreeNormal Normal
+                    ]]
+                    vim.cmd [[
+                        highlight! link NvimTreeEndOfBuffer Conceal
+                    ]]
+                end,
+                mode = 'n',
+                desc = 'Toggle file tree',
+            },
+        },
         config = function()
             require("nvim-tree").setup {
                 filters = {
@@ -32,31 +51,13 @@ return {
                     }
                 }
             }
-
-            local function keymap(mode, opts)
-                return function(key, f)
-                    vim.keymap.set(mode, key, f, opts)
-                end
-            end
-
-            local nnoremap = keymap("n", { noremap = true, silent = true })
-            nnoremap("<c-\\>", function()
-                require("nvim-tree.api").tree.toggle()
-                -- The highlight group is somehow reset when first the tree
-                -- is toggled for the first time. Manually link the highlight
-                -- groups so the color doesn't look odd.
-                vim.cmd [[
-                    highlight! link NvimTreeNormal Normal
-                ]]
-                vim.cmd [[
-                    highlight! link NvimTreeEndOfBuffer Conceal
-                ]]
-            end)
         end
     },
 
     {
         'kazhala/close-buffers.nvim',
+        lazy = true,
+        cmd = { 'Bdi' },
         config = function()
             local close_buffers = require("close_buffers")
             close_buffers.setup({})
@@ -70,10 +71,9 @@ return {
 
     {
         'stevearc/oil.nvim',
+        lazy = true,
+        cmd = { 'Oil' },
         opts = {},
-        config = function()
-            require("oil").setup()
-        end,
         -- Optional dependencies
         dependencies = { "nvim-tree/nvim-web-devicons" },
     },

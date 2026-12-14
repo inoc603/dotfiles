@@ -1,6 +1,7 @@
 return {
     {
         "williamboman/mason.nvim",
+        cmd = { "Mason", "MasonInstall", "MasonUninstall", "MasonUninstallAll", "MasonUpdate", "MasonLog" },
         config = function()
             require("mason").setup()
         end
@@ -9,13 +10,13 @@ return {
 
     {
         "folke/trouble.nvim",
-        config = function()
-            require("trouble").setup({})
-        end
-
+        lazy = true,
+        opts = {},
     },
     {
         'simrat39/symbols-outline.nvim',
+        lazy = true,
+        cmd = { "SymbolsOutline", "SymbolsOutlineOpen", "SymbolsOutlineClose" },
         config = function()
             require("symbols-outline").setup()
         end
@@ -24,14 +25,9 @@ return {
     {
         'neovim/nvim-lspconfig',
         dependencies = {
-            "nvimtools/none-ls.nvim",
-            'folke/trouble.nvim',
             'saghen/blink.cmp',
-            'simrat39/symbols-outline.nvim',
         },
         config = function()
-            local trouble = require("trouble")
-
             -- Use an on_attach function to only map the following keys
             -- after the language server attaches to the current buffer
             local on_attach = function(_, bufnr)
@@ -49,9 +45,9 @@ return {
                 -- open floating window at cursor
                 vim.keymap.set("n", '<leader>e', vim.diagnostic.open_float, opts)
                 -- go to the next diagnostic
-                vim.keymap.set("n", '<leader>k', vim.diagnostic.goto_next, opts)
+                vim.keymap.set("n", '<leader>k', function() vim.diagnostic.jump({ count = 1, float = true }) end, opts)
                 -- go to the previous diagnostic
-                vim.keymap.set("n", '<leader>j', vim.diagnostic.goto_prev, opts)
+                vim.keymap.set("n", '<leader>j', function() vim.diagnostic.jump({ count = -1, float = true }) end, opts)
                 -- go to type definition
                 vim.keymap.set("n", 'gD', vim.lsp.buf.type_definition, opts)
                 -- go to definition
@@ -69,7 +65,7 @@ return {
 
                 local open = function(mode)
                     return function()
-                        trouble.open({ mode = mode })
+                        require('trouble').open({ mode = mode })
                     end
                 end
 
@@ -81,7 +77,7 @@ return {
                 vim.keymap.set("n", '<leader>d', open("document_diagnostics"), opts)
                 vim.keymap.set("n", '<leader>D', open("workspace_diagnostics"), opts)
                 -- close the trouble window
-                vim.keymap.set("n", '<leader><leader>d', trouble.close, opts)
+                vim.keymap.set("n", '<leader><leader>d', function() require('trouble').close() end, opts)
             end
 
             -- local lsp = require('lspconfig')
@@ -100,11 +96,6 @@ return {
                 vim.lsp.config(server, server_opts)
                 vim.lsp.enable(server)
             end
-
-            local null_ls = require("null-ls")
-            null_ls.setup({
-                on_attach = on_attach,
-            })
 
             setup("ts_ls", {
                 on_attach = function(client, bufnr)

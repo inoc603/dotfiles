@@ -43,37 +43,41 @@ return {
 
             require("go").setup()
         end,
-        event = { "CmdlineEnter" },
         ft = { "go", 'gomod' },
         build = ':lua require("go.install").update_all_sync()'
     },
 
-    -- TODO: move elsewhere
     {
         'nvim-lua/plenary.nvim',
-        config = function()
-            local p = require('plenary.profile')
-            vim.keymap.set("n", "<F3>", function()
-                p.start("profile.log", { flame = true })
-            end)
-            vim.keymap.set("n", "<F4>", function()
-                p.stop()
-            end)
-        end
+        keys = {
+            {
+                "<F3>",
+                function() require('plenary.profile').start("profile.log", { flame = true }) end,
+                mode = "n",
+                desc = "Start profiler",
+            },
+            {
+                "<F4>",
+                function() require('plenary.profile').stop() end,
+                mode = "n",
+                desc = "Stop profiler",
+            },
+        },
     },
 
     -- visual code coverage
     {
         'andythigpen/nvim-coverage',
-        event = "VeryLazy",
+        cmd = "Coverage",
         dependencies = {
             'nvim-lua/plenary.nvim',
             'sainnhe/gruvbox-material',
         },
+        keys = {
+            { '<leader>c', '<cmd>Coverage<CR>', mode = 'n', desc = 'Coverage' },
+        },
         config = function()
             require("coverage").setup()
-
-            vim.api.nvim_set_keymap('n', '<leader>c', ':Coverage<CR>', { noremap = true })
         end
     }
 }

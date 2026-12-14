@@ -1,20 +1,9 @@
 return {
-    'tpope/vim-sensible',
-
     -- More text objects
     {
         'echasnovski/mini.ai',
         version = '*',
         config = function() require("mini.ai").setup() end
-    },
-
-    {
-        'nathanaelkane/vim-indent-guides',
-        config = function()
-            -- Indent guide
-            vim.g.indent_guides_start_level = 2
-            vim.g.indent_guides_guide_size = 1
-        end
     },
 
     -- Auto pairs parenthesis
@@ -27,7 +16,6 @@ return {
     },
     {
         "folke/flash.nvim",
-        event = "VeryLazy",
         opts = {
             modes = {
                 search = {
@@ -62,9 +50,9 @@ return {
     -- Code alignment
     {
         'junegunn/vim-easy-align',
-        config = function()
-            vim.keymap.set({ "n", "v" }, "ga", "<Plug>(EasyAlign)")
-        end
+        keys = {
+            { "ga", "<Plug>(EasyAlign)", mode = { "n", "v" }, desc = "EasyAlign" },
+        },
     },
 
     -- Editorconfig

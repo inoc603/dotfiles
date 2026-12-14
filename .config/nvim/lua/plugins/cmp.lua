@@ -1,14 +1,5 @@
 return {
     {
-        'saghen/blink.compat',
-        -- use the latest release, via version = '*', if you also use the latest release for blink.cmp
-        version = '*',
-        -- lazy.nvim will automatically load the plugin when it's required by blink.cmp
-        lazy = true,
-        -- make sure to set opts so that lazy.nvim calls blink.compat's setup
-        opts = {},
-    },
-    {
         'saghen/blink.cmp',
         -- optional: provides snippets for the snippet source
         dependencies = { 'rafamadriz/friendly-snippets' },
@@ -52,33 +43,10 @@ return {
                 list = { selection = { preselect = true, auto_insert = true } },
             },
 
-            -- Default list of enabled providers defined so that you can extend it
-            -- elsewhere in your config, without redefining it, due to `opts_extend`
+            -- Default list of enabled providers
             sources = {
-                default = { "avante_commands", "avante_mentions", "avante_files", 'lsp', 'path', 'snippets', 'buffer' },
-                providers = {
-                    avante_commands = {
-                        name = "avante_commands",
-                        module = "blink.compat.source",
-                        score_offset = 90, -- show at a higher priority than lsp
-                        opts = {},
-                    },
-                    avante_files = {
-                        name = "avante_commands",
-                        module = "blink.compat.source",
-                        score_offset = 100, -- show at a higher priority than lsp
-                        opts = {},
-                    },
-                    avante_mentions = {
-                        name = "avante_mentions",
-                        module = "blink.compat.source",
-                        score_offset = 1000, -- show at a higher priority than lsp
-                        opts = {},
-                    },
-                },
+                default = { 'lsp', 'path', 'snippets', 'buffer' },
             },
-
-
 
             -- (Default) Rust fuzzy matcher for typo resistance and significantly better performance
             -- You may use a lua implementation instead by using `implementation = "lua"` or fallback to the lua implementation,
@@ -87,6 +55,5 @@ return {
             -- See the fuzzy documentation for more information
             fuzzy = { implementation = "prefer_rust_with_warning" }
         },
-        opts_extend = { "sources.default" }
     }
 }

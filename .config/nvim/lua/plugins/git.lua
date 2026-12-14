@@ -6,10 +6,11 @@ return {
     -- Using tig in vim
     {
         'iberianpig/tig-explorer.vim',
-        config = function()
-            -- open tig with Project root path
-            vim.keymap.set("n", "<Leader>T", ":TigOpenProjectRootDir<CR>")
-        end
+        lazy = true,
+        cmd = { 'Tig', 'TigOpenProjectRootDir', 'TigOpenCurrentFile' },
+        keys = {
+            { '<Leader>T', '<cmd>TigOpenProjectRootDir<CR>', mode = 'n', desc = 'Open tig at project root' },
+        },
     },
     {
         'sindrets/diffview.nvim',

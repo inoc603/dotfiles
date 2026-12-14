@@ -23,10 +23,13 @@ set showcmd           " show command in bottom bar
 set cursorline        " highlight current line
 set showmatch         " highlight matching [{()}]
 set scrolloff=7       " keep some lines visible when moving cursor
+set sidescrolloff=2
 set synmaxcol=512     " prevent slow rendering on large files with syntax highlighting
+set listchars=tab:>\ ,trail:-,extends:>,precedes:<,nbsp:+
 set guicursor=i:ver25 " turn cursor to vertical line in insert mode
 set signcolumn=yes    " alwasy show sign column
 
+let g:is_posix = 1
 syntax on
 
 
@@ -59,6 +62,10 @@ noremap <right> <nop>
 
 " Use kj to switch to normal mode
 inoremap kj <Esc>
+
+" Make <C-U> and <C-W> create undo points in insert mode
+inoremap <C-U> <C-G>u<C-U>
+inoremap <C-W> <C-G>u<C-W>
 
 " A terrible place to be.
 nnoremap Q <nop>
